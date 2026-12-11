@@ -10,8 +10,11 @@ yarn dev
 ```
 
 Le site est accessible sur [http://localhost:3000](http://localhost:3000).
-La page d'accueil se trouve dans `src/app/page.tsx`, ses styles dans
-`src/app/globals.css` et le thème MUI dans `src/theme.ts`.
+La page d'accueil se trouve dans `src/app/page.tsx`, ses styles `sx` dans
+`src/app/page.styles.ts` et le thème MUI dans `src/theme.ts`.
+Utiliser les breakpoints MUI (`xs`, `sm`, `md`, `lg`, `xl`), les espacements
+numériques du thème et les dimensions proportionnelles (`width: 0.68` pour 68 %).
+Les illustrations SVG sont stockées dans `public/`.
 
 ## Contenu à valider avant publication
 
