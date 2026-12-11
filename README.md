@@ -5,8 +5,8 @@ Base du site vitrine, créée avec Next.js (App Router), TypeScript et Material 
 ## Développement
 
 ```bash
-npm install
-npm run dev
+yarn install
+yarn dev
 ```
 
 Le site est accessible sur [http://localhost:3000](http://localhost:3000).
@@ -16,6 +16,6 @@ La page d'accueil se trouve dans `src/app/page.tsx` et le thème MUI dans
 ## Vérifications
 
 ```bash
-npm run lint
-npm run build
+yarn lint
+yarn build
 ```
