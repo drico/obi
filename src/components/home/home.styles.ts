@@ -18,28 +18,14 @@ export const pageSx = {
   brand: {
     display: "inline-flex",
     alignItems: "center",
-    gap: 1.5,
-    color: "#123d4c",
-    textDecoration: "none",
     flexShrink: 0,
+    width: { xs: 96, md: 112 },
+    "& img": {
+      display: "block",
+      width: 1,
+      height: "auto",
+    },
   },
-  brandLight: { color: "#fff" },
-  brandMark: {
-    fontSize: { xs: 40, md: 47 },
-    fontWeight: 800,
-    lineHeight: 0.8,
-    letterSpacing: "-5px",
-  },
-  brandMarkDot: { color: "#22b7ad" },
-  brandName: {
-    pl: 1.5,
-    borderLeft: "1px solid #c9d6d3",
-    fontSize: { xs: 8, md: 9 },
-    fontWeight: 700,
-    lineHeight: 1.45,
-    letterSpacing: "1.25px",
-  },
-  brandNameLight: { borderColor: "#63828a" },
   nav: {
     display: "flex",
     alignItems: "center",
@@ -242,29 +228,11 @@ export const pageSx = {
   bodyCopy: { color: "#5b7074", fontSize: 14, lineHeight: 1.85 },
   introBodyCopy: { mt: 2.5 },
   expertiseTypes: {
-    display: "grid",
     gridTemplateColumns: { xs: "1fr", md: "repeat(3, 1fr)" },
     mt: { xs: 5.5, md: 10 },
-    borderTop: "1px solid #d7e1dc",
-  },
-  expertiseType: {
-    display: "flex",
-    alignItems: "center",
-    gap: 2.5,
-    pt: { xs: 2.5, md: 3 },
-    pb: { xs: 2.5, md: 0 },
-    pr: { xs: 0, md: 3 },
-    borderBottom: { xs: "1px solid #d7e1dc", md: "none" },
-    "& > span:first-of-type": { color: "#85aaa4", fontSize: 11 },
-    "& > span:last-of-type": { color: "#46a99f", fontSize: 18 },
-    "& h3": { flex: 1, fontSize: 15, fontWeight: 700 },
-  },
-  expertiseTypeDivider: {
-    pl: { xs: 0, md: 3 },
-    borderLeft: { xs: "none", md: "1px solid #d7e1dc" },
   },
   missions: { backgroundColor: "#eaf1ed" },
-  missionsHeading: {
+  sectionIntro: {
     display: "flex",
     justifyContent: "space-between",
     alignItems: { xs: "flex-start", md: "flex-end" },
@@ -274,13 +242,15 @@ export const pageSx = {
     "& > p": { maxWidth: 340 },
   },
   missionGrid: {
-    display: "grid",
     gridTemplateColumns: { xs: "1fr", md: "repeat(2, 1fr)", lg: "repeat(4, 1fr)" },
+  },
+  numberedCardGrid: {
+    display: "grid",
     gap: 0.125,
     backgroundColor: "#d4e2dc",
     border: "1px solid #d4e2dc",
   },
-  missionCard: {
+  numberedCard: {
     position: "relative",
     minHeight: { xs: 240, md: 300 },
     p: 3.5,
@@ -290,26 +260,30 @@ export const pageSx = {
     justifyContent: "space-between",
     gap: 5,
   },
-  missionCardNumber: {
+  numberedCardNumber: {
     color: "#68a79e",
     fontSize: 11,
     fontWeight: 700,
     letterSpacing: "1px",
   },
-  missionCardTitle: {
+  numberedCardTitle: {
     fontSize: 19,
     fontWeight: 700,
     lineHeight: 1.25,
     letterSpacing: "-.035em",
     maxWidth: 230,
   },
-  missionCardDescription: {
-    mt: 2,
+  numberedCardContent: {
+    display: "flex",
+    flexDirection: "column",
+    gap: 2,
+  },
+  numberedCardDescription: {
     color: "#617779",
     fontSize: 13,
     lineHeight: 1.7,
   },
-  missionCardArrow: {
+  numberedCardArrow: {
     position: "absolute",
     right: 28,
     top: 28,
@@ -317,15 +291,6 @@ export const pageSx = {
     fontSize: 18,
   },
   references: { backgroundColor: "#fff" },
-  referencesHeading: {
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: { xs: "flex-start", md: "flex-end" },
-    flexDirection: { xs: "column", md: "row" },
-    gap: { xs: 3, md: 5 },
-    mb: { xs: 4.5, md: 6.5 },
-    "& > p": { maxWidth: 340 },
-  },
   referenceGrid: {
     display: "grid",
     gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" },
