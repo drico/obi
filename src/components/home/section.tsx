@@ -2,14 +2,15 @@ import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
 import type { ReactNode } from "react";
-import { pageSx } from "./home.styles";
+import { containerSx } from "./layout.styles";
+import { sectionSx } from "./section.styles";
 import { sectionCount, type SectionContent, type SectionTitle } from "@/data/home";
 
 export function Eyebrow({ children, light = false }: { children: ReactNode; light?: boolean }) {
   return (
     <Typography
       component="p"
-      sx={light ? [pageSx.eyebrow, pageSx.eyebrowLight] : pageSx.eyebrow}
+      sx={light ? [sectionSx.eyebrow, sectionSx.eyebrowLight] : sectionSx.eyebrow}
     >
       {children}
     </Typography>
@@ -18,7 +19,7 @@ export function Eyebrow({ children, light = false }: { children: ReactNode; ligh
 
 export function SectionTitle({ title }: { title: SectionTitle }) {
   return (
-    <Typography component="h2" sx={pageSx.sectionTitle}>
+    <Typography component="h2" sx={sectionSx.title}>
       {title.text}<br /><span>{title.accent}</span>
     </Typography>
   );
@@ -26,9 +27,9 @@ export function SectionTitle({ title }: { title: SectionTitle }) {
 
 export function SectionIntro({ title, description }: { title: SectionTitle; description: string }) {
   return (
-    <Box sx={pageSx.sectionIntro}>
+    <Box sx={sectionSx.intro}>
       <SectionTitle title={title} />
-      <Typography component="p" sx={pageSx.bodyCopy}>{description}</Typography>
+      <Typography component="p" sx={sectionSx.body}>{description}</Typography>
     </Box>
   );
 }
@@ -43,11 +44,11 @@ export default function Section({
   children: ReactNode;
 }) {
   return (
-    <Box component="section" id={content.id} sx={[pageSx.section, pageSx[variant]]}>
-      <Container maxWidth="xl" sx={pageSx.container}>
-        <Box sx={pageSx.sectionHeading}>
-          <Eyebrow><Box component="span" sx={pageSx.eyebrowDot} />{content.label}</Eyebrow>
-          <Typography component="p" sx={pageSx.sectionIndex}>
+    <Box component="section" id={content.id} sx={[sectionSx.root, sectionSx.backgrounds[variant]]}>
+      <Container maxWidth="xl" sx={containerSx}>
+        <Box sx={sectionSx.heading}>
+          <Eyebrow><Box component="span" sx={sectionSx.eyebrowDot} />{content.label}</Eyebrow>
+          <Typography component="p" sx={sectionSx.index}>
             {content.number} / {String(sectionCount).padStart(2, "0")}
           </Typography>
         </Box>

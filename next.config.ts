@@ -1,5 +1,18 @@
 import type { NextConfig } from "next";
+import { resolve } from "node:path";
+export default async function nextConfig(): Promise<NextConfig> {
+  if (process.env.NODE_ENV !== "development") return {};
 
-const nextConfig: NextConfig = {};
-
-export default nextConfig;
+  const { codeInspectorPlugin } = await import("code-inspector-plugin");
+  return {
+    turbopack: {
+      rules: codeInspectorPlugin({
+        bundler: "turbopack",
+        editor: "code",
+        hotKeys: ["altKey"],
+        dev: true,
+        injectTo: resolve(process.cwd(), "src/app/layout.tsx"),
+      }),
+    },
+  };
+}

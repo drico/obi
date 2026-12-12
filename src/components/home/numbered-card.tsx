@@ -1,6 +1,6 @@
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
-import { pageSx } from "./home.styles";
+import { numberedCardSx } from "./numbered-card.styles";
 import type { NumberedItem } from "@/data/home";
 
 export default function NumberedCard({
@@ -9,25 +9,25 @@ export default function NumberedCard({
   description,
 }: NumberedItem) {
   return (
-    <Box component="article" sx={pageSx.numberedCard}>
-      <Box component="span" sx={pageSx.numberedCardNumber}>
+    <Box component="article" sx={numberedCardSx.root}>
+      <Box component="span" sx={numberedCardSx.number}>
         {number} /
       </Box>
       {(title || description) && (
-        <Box sx={pageSx.numberedCardContent}>
+        <Box sx={numberedCardSx.content}>
           {title && (
-            <Typography component="h3" sx={pageSx.numberedCardTitle}>
+            <Typography component="h3" sx={numberedCardSx.title}>
               {title}
             </Typography>
           )}
           {description && (
-            <Typography component="p" sx={pageSx.numberedCardDescription}>
+            <Typography component="p" sx={numberedCardSx.description}>
               {description}
             </Typography>
           )}
         </Box>
       )}
-      <Box component="span" sx={pageSx.numberedCardArrow} aria-hidden="true">
+      <Box component="span" sx={numberedCardSx.arrow} aria-hidden="true">
         ↗
       </Box>
     </Box>

@@ -1,5 +1,5 @@
 import Box from "@mui/material/Box";
-import { pageSx } from "./home.styles";
+import { referencesGridSx } from "./references-section.styles";
 import type { ReferencesContent } from "@/data/home";
 import ReferenceCard from "./reference-card";
 import Section, { SectionIntro } from "./section";
@@ -8,7 +8,7 @@ export default function ReferencesSection({ content }: { content: ReferencesCont
   return (
     <Section content={content} variant="references">
       <SectionIntro title={content.title} description={content.description} />
-      <Box sx={pageSx.referenceGrid}>
+      <Box sx={referencesGridSx}>
         {content.items.map((reference, index) => (
           <ReferenceCard
             key={reference.id}

@@ -2,7 +2,8 @@ import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
 import { Fragment } from "react";
-import { pageSx } from "./home.styles";
+import { containerSx } from "./layout.styles";
+import { footerSx } from "./site-footer.styles";
 import type { HomeContent, PageLink } from "@/data/home";
 import Brand from "./brand";
 
@@ -16,28 +17,28 @@ export default function SiteFooter({
   navigation: readonly PageLink[];
 }) {
   return (
-    <Box component="footer" sx={pageSx.footer}>
-      <Container maxWidth="xl" sx={pageSx.container}>
-        <Box sx={pageSx.footerMain}>
+    <Box component="footer" sx={footerSx.root}>
+      <Container maxWidth="xl" sx={containerSx}>
+        <Box sx={footerSx.main}>
           <Box>
             <Brand />
-            <Typography component="p" sx={pageSx.footerDescription}>
+            <Typography component="p" sx={footerSx.description}>
               {content.description.map((line, index) => (
                 <Fragment key={line}>{index > 0 && <br />}{line}</Fragment>
               ))}
             </Typography>
           </Box>
-          <Box sx={pageSx.footerLinks}>
+          <Box sx={footerSx.links}>
             <Box component="span">{content.navigationLabel}</Box>
             {navigation.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}
           </Box>
-          <Box sx={pageSx.footerLinks}>
+          <Box sx={footerSx.links}>
             <Box component="span">{content.contactLabel}</Box>
             <a href={`mailto:${contact.email}`}>{contact.email}</a>
-            <Box component="span" sx={pageSx.footerLocation}>{contact.location}</Box>
+            <Box component="span" sx={footerSx.location}>{contact.location}</Box>
           </Box>
         </Box>
-        <Box sx={pageSx.footerBottom}>
+        <Box sx={footerSx.bottom}>
           <span>© {new Date().getFullYear()} {content.copyright}</span>
           <span>{content.tagline}</span>
         </Box>

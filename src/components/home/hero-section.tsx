@@ -2,46 +2,50 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
-import { pageSx } from "./home.styles";
+import { heroSx } from "./hero-section.styles";
+import { containerSx, lightButtonSx } from "./layout.styles";
+import { sectionSx } from "./section.styles";
 import type { HomeContent } from "@/data/home";
 import { Eyebrow } from "./section";
 
 export default function HeroSection({ content }: { content: HomeContent["hero"] }) {
   return (
-    <Box component="section" sx={pageSx.hero}>
+    <Box component="section" sx={heroSx.root}>
       <Box
         component="img"
         src="/network-illustration.svg"
-        sx={pageSx.networkArt}
+        sx={heroSx.art}
         alt=""
         aria-hidden="true"
       />
-      <Container maxWidth="xl" sx={[pageSx.container, pageSx.heroInner]}>
-        <Box sx={pageSx.heroCopy}>
-          <Eyebrow light>
-            {content.profession} <Box component="span" sx={pageSx.eyebrowRule} /> {content.location}
-          </Eyebrow>
-          <Typography component="h1" sx={pageSx.heroTitle}>
+      <Container maxWidth="xl" sx={[containerSx, heroSx.inner]}>
+        <Box sx={heroSx.copy}>
+          <Box sx={heroSx.eyebrow}>
+            <Eyebrow light>
+              {content.profession} <Box component="span" sx={sectionSx.eyebrowRule} /> {content.location}
+            </Eyebrow>
+          </Box>
+          <Typography component="h1" sx={heroSx.title}>
             {content.title.opening}<br />
             <span>{content.title.accent}</span><br />
             {content.title.closing}
           </Typography>
-          <Typography component="p" sx={pageSx.heroDescription}>{content.description}</Typography>
-          <Box sx={pageSx.heroActions}>
-            <Button href={content.primaryAction.href} variant="contained" sx={pageSx.buttonLight}>
+          <Typography component="p" sx={heroSx.description}>{content.description}</Typography>
+          <Box sx={heroSx.actions}>
+            <Button href={content.primaryAction.href} variant="contained" sx={lightButtonSx}>
               {content.primaryAction.label} <span aria-hidden="true">↗</span>
             </Button>
-            <Box component="a" href={content.secondaryAction.href} sx={pageSx.textLink}>
+            <Box component="a" href={content.secondaryAction.href} sx={heroSx.textLink}>
               {content.secondaryAction.label} <span aria-hidden="true">↓</span>
             </Box>
           </Box>
         </Box>
-        <Box sx={pageSx.heroCaption} aria-hidden="true">
-          <Box component="span" sx={pageSx.heroCaptionLine} />
+        <Box sx={heroSx.caption} aria-hidden="true">
+          <Box component="span" sx={heroSx.captionLine} />
           {content.caption.opening}<br />{content.caption.closing}
         </Box>
       </Container>
-      <Box sx={pageSx.heroBottom} aria-hidden="true">
+      <Box sx={heroSx.bottom} aria-hidden="true">
         {content.topics.map((topic) => <span key={topic}>{topic}</span>)}
       </Box>
     </Box>
