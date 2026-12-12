@@ -38,6 +38,9 @@ conservé comme original de référence.
 - `/test1` à `/test20` : vingt compositions indépendantes. Chaque fichier
   `src/app/testN/page.tsx` contient ses textes, sa structure et ses `sx` inline.
   Seul le sélecteur de propositions est partagé.
+  Chaque exploration détaille les trois domaines d’intervention, les quatre
+  missions, les deux références et l’approche de l’équipe, avec une présentation
+  propre à sa direction graphique. Les textes restent à valider avant publication.
 - Le sélecteur en haut permet de passer aux vingt explorations, aux chartes
   initiales ou au site actuel. Ces pages sont déclarées `noindex`.
 - Les palettes des chartes initiales sont isolées dans leur propre arbre ;
