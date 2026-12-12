@@ -2,6 +2,7 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import type { Metadata } from "next";
 import ExplorationNavigation from "@/components/suggestions/exploration-navigation";
+import { sitePath } from "@/lib/site-path";
 
 export const metadata: Metadata = { title: "Manifeste | OBI", robots: { index: false } };
 
@@ -9,7 +10,7 @@ export default function Test20() {
   return <>
     <ExplorationNavigation current="test20" />
     <Box sx={{ bgcolor: "#f5f3ec", color: "#252525", fontFamily: "Arial, sans-serif", "& .MuiTypography-root": { fontFamily: "inherit" } }}>
-      <Box component="header" sx={{ px: { xs: 3, md: 7 }, py: 3, display: "flex", alignItems: "center", justifyContent: "space-between" }}><Box component="img" src="/obi-logo.svg" alt="OBI" sx={{ width: 96 }} /><Box component="a" href="#contact" sx={{ fontSize: 13, fontWeight: 700 }}>FAISONS AVANCER VOTRE PROJET ↗</Box></Box>
+      <Box component="header" sx={{ px: { xs: 3, md: 7 }, py: 3, display: "flex", alignItems: "center", justifyContent: "space-between" }}><Box component="img" src={sitePath("/obi-logo.svg")} alt="OBI" sx={{ width: 96 }} /><Box component="a" href="#contact" sx={{ fontSize: 13, fontWeight: 700 }}>FAISONS AVANCER VOTRE PROJET ↗</Box></Box>
       <Box component="main">
         <Box sx={{ px: { xs: 3, md: 7 }, pt: 7, pb: 10 }}><Typography component="h1" sx={{ fontSize: { xs: 48, md: 108 }, lineHeight: .98, fontWeight: 900, letterSpacing: "-.06em" }}>L’énergie ne<br />s’arrête pas<br /><Box component="span" sx={{ color: "#aa4b2d" }}>au dessin.</Box></Typography><Typography sx={{ mt: 5, maxWidth: 570, fontSize: 23 }}>Nous non plus. OBI accompagne les réseaux de chaleur, de froid et de géothermie, des études jusqu’au terrain.</Typography></Box>
         <Box component="section" sx={{ bgcolor: "#252525", color: "#f5f3ec", px: { xs: 3, md: 7 }, py: 7 }}><Box sx={{ fontSize: 12, mb: 4 }}>01 / NOTRE CONVICTION</Box><Typography component="h2" sx={{ fontSize: { xs: 38, md: 68 }, fontWeight: 700, lineHeight: 1.08 }}>La proximité n’est pas un mot.<br />C’est une façon de travailler.</Typography><Typography sx={{ mt: 4, maxWidth: 590, lineHeight: 1.9 }}>Les ingénieurs qui participent aux études restent impliqués pendant les travaux. Nous gardons la connaissance du projet et facilitons les échanges entre ses acteurs.</Typography></Box>

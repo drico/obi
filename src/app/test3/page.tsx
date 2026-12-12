@@ -2,6 +2,7 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import type { Metadata } from "next";
 import ExplorationNavigation from "@/components/suggestions/exploration-navigation";
+import { sitePath } from "@/lib/site-path";
 
 export const metadata: Metadata = { title: "Journal de territoire | OBI", robots: { index: false } };
 
@@ -9,7 +10,7 @@ export default function Test3() {
   return <>
     <ExplorationNavigation current="test3" />
     <Box sx={{ bgcolor: "#f5eee1", color: "#392d28", fontFamily: "Georgia, serif", "& .MuiTypography-root": { fontFamily: "inherit" }, px: { xs: 3, md: 8 } }}>
-      <Box component="header" sx={{ py: 4, textAlign: "center", borderBottom: "4px double #392d28" }}><Box component="img" src="/obi-logo.svg" alt="OBI" sx={{ width: 90 }} /><Typography sx={{ mt: 2, fontSize: 12, letterSpacing: ".2em" }}>LE JOURNAL DES ÉNERGIES ET DES TERRITOIRES</Typography></Box>
+      <Box component="header" sx={{ py: 4, textAlign: "center", borderBottom: "4px double #392d28" }}><Box component="img" src={sitePath("/obi-logo.svg")} alt="OBI" sx={{ width: 90 }} /><Typography sx={{ mt: 2, fontSize: 12, letterSpacing: ".2em" }}>LE JOURNAL DES ÉNERGIES ET DES TERRITOIRES</Typography></Box>
       <Box component="main">
         <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "2fr 1fr" }, gap: 6, py: 7 }}>
           <Box><Box sx={{ fontSize: 13, mb: 3 }}>À LA UNE · OUVRAGE BLEU INGÉNIERIE</Box><Typography component="h1" sx={{ fontSize: { xs: 48, md: 88 }, lineHeight: 1.05 }}>L’énergie est<br /><Box component="em" sx={{ color: "#9d4c32" }}>une histoire<br />de territoire.</Box></Typography><Typography sx={{ mt: 4, fontSize: 21, maxWidth: 550 }}>Derrière chaque réseau, il y a des usages, des lieux et des défis à comprendre.</Typography></Box>

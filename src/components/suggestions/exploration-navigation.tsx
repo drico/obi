@@ -3,6 +3,7 @@
 import Box from "@mui/material/Box";
 import { useRouter } from "next/navigation";
 import { suggestions } from "@/data/suggestions";
+import { sitePath } from "@/lib/site-path";
 
 export const explorations = [
   "Grille suisse", "Plan technique", "Journal de territoire", "Bento",
@@ -26,9 +27,9 @@ export default function ExplorationNavigation({ current }: { current: string }) 
     }}>
       <Box component="span">EXPLORATION · {index + 1} / 20</Box>
       <Box sx={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 1.5 }}>
-        <Box component="a" href={`/${previous.slug}`} aria-label="Proposition précédente" sx={{ textDecoration: "none", p: 1 }}>←</Box>
+        <Box component="a" href={sitePath(`/${previous.slug}/`)} aria-label="Proposition précédente" sx={{ textDecoration: "none", p: 1 }}>←</Box>
         <Box component="select" aria-label="Choisir une proposition" value={current}
-          onChange={(event) => router.push(`/${event.target.value}`)}
+          onChange={(event) => router.push(`/${event.target.value}/`)}
           sx={{ maxWidth: { xs: 230, sm: 360 }, p: 1, borderRadius: 1, bgcolor: "#fff", color: "#17212c", fontSize: 13 }}>
           <optgroup label="20 explorations indépendantes">
             {explorations.map(({ slug, name }, i) => <option key={slug} value={slug}>{i + 1}. {name}</option>)}
@@ -37,9 +38,9 @@ export default function ExplorationNavigation({ current }: { current: string }) 
             {suggestions.map(({ slug, name }) => <option key={slug} value={slug}>{name}</option>)}
           </optgroup>
         </Box>
-        <Box component="a" href={`/${next.slug}`} aria-label="Proposition suivante" sx={{ textDecoration: "none", p: 1 }}>→</Box>
-        <Box component="a" href="/suggestions">Chartes initiales</Box>
-        <Box component="a" href="/">Site actuel</Box>
+        <Box component="a" href={sitePath(`/${next.slug}/`)} aria-label="Proposition suivante" sx={{ textDecoration: "none", p: 1 }}>→</Box>
+        <Box component="a" href={sitePath("/suggestions/")}>Chartes initiales</Box>
+        <Box component="a" href={sitePath("/")}>Site actuel</Box>
       </Box>
     </Box>
   );

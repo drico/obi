@@ -2,6 +2,7 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import type { Metadata } from "next";
 import ExplorationNavigation from "@/components/suggestions/exploration-navigation";
+import { sitePath } from "@/lib/site-path";
 
 export const metadata: Metadata = { title: "Conversation | OBI", robots: { index: false } };
 
@@ -17,7 +18,7 @@ export default function Test18() {
   return <>
     <ExplorationNavigation current="test18" />
     <Box sx={{ bgcolor: "#f5f1fb", color: "#443c59", fontFamily: "'Trebuchet MS', sans-serif", "& .MuiTypography-root": { fontFamily: "inherit" } }}>
-      <Box component="header" sx={{ maxWidth: 1080, mx: "auto", p: 3, display: "flex", alignItems: "center", justifyContent: "space-between" }}><Box component="img" src="/obi-logo.svg" alt="OBI" sx={{ width: 96 }} /><Box sx={{ fontSize: 13 }}>Une équipe, pas un formulaire.</Box></Box>
+      <Box component="header" sx={{ maxWidth: 1080, mx: "auto", p: 3, display: "flex", alignItems: "center", justifyContent: "space-between" }}><Box component="img" src={sitePath("/obi-logo.svg")} alt="OBI" sx={{ width: 96 }} /><Box sx={{ fontSize: 13 }}>Une équipe, pas un formulaire.</Box></Box>
       <Box component="main" sx={{ maxWidth: 1080, mx: "auto", px: 3 }}>
         <Box sx={{ py: 8, display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, gap: 6, alignItems: "center" }}>
           <Box><Typography component="h1" sx={{ fontSize: { xs: 44, md: 66 }, lineHeight: 1.08, fontWeight: 700 }}>Vous avez<br />un projet.<br />Parlons-en.</Typography><Typography sx={{ mt: 4, fontSize: 18 }}>Réseaux de chaleur, de froid et géothermie. Nous sommes là pour rendre les prochaines étapes plus claires.</Typography></Box>

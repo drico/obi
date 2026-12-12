@@ -2,6 +2,7 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import type { Metadata } from "next";
 import ExplorationNavigation from "@/components/suggestions/exploration-navigation";
+import { sitePath } from "@/lib/site-path";
 
 export const metadata: Metadata = { title: "Brutalisme solaire | OBI", robots: { index: false } };
 
@@ -9,7 +10,7 @@ export default function Test8() {
   return <>
     <ExplorationNavigation current="test8" />
     <Box sx={{ bgcolor: "#f5df63", color: "#191919", fontFamily: "Arial, sans-serif", "& .MuiTypography-root": { fontFamily: "inherit" } }}>
-      <Box component="header" sx={{ p: 3, borderBottom: "3px solid #191919", display: "flex", justifyContent: "space-between", alignItems: "center" }}><Box component="img" src="/obi-logo.svg" alt="OBI" sx={{ width: 110, bgcolor: "#fff", p: 1 }} /><Box component="a" href="#missions" sx={{ fontWeight: 800 }}>NOS MISSIONS ↓</Box></Box>
+      <Box component="header" sx={{ p: 3, borderBottom: "3px solid #191919", display: "flex", justifyContent: "space-between", alignItems: "center" }}><Box component="img" src={sitePath("/obi-logo.svg")} alt="OBI" sx={{ width: 110, bgcolor: "#fff", p: 1 }} /><Box component="a" href="#missions" sx={{ fontWeight: 800 }}>NOS MISSIONS ↓</Box></Box>
       <Box component="main" sx={{ p: { xs: 3, md: 6 } }}>
         <Typography component="h1" sx={{ py: 5, fontSize: { xs: 50, md: 116 }, fontWeight: 900, lineHeight: .95, letterSpacing: "-.055em" }}>PAS DE VILLE<br />SANS RÉSEAU.</Typography>
         <Box sx={{ display: "flex", gap: 5, alignItems: "center", flexWrap: "wrap", mb: 8 }}><Typography sx={{ fontSize: 23, maxWidth: 580, fontWeight: 700 }}>Chaleur. Froid. Géothermie.<br />Nous concevons ce qui relie vos territoires.</Typography><Box component="a" href="mailto:contact@bleu-ing.com" sx={{ bgcolor: "#fff", border: "3px solid #191919", boxShadow: "6px 6px 0 #191919", px: 4, py: 3, textDecoration: "none", fontWeight: 800 }}>PARLONS CONCRET ↗</Box></Box>

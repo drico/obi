@@ -2,6 +2,7 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import type { Metadata } from "next";
 import ExplorationNavigation from "@/components/suggestions/exploration-navigation";
+import { sitePath } from "@/lib/site-path";
 
 export const metadata: Metadata = { title: "Le fil du projet | OBI", robots: { index: false } };
 
@@ -15,7 +16,7 @@ export default function Test12() {
   return <>
     <ExplorationNavigation current="test12" />
     <Box sx={{ bgcolor: "#f9f3eb", color: "#493b31", fontFamily: "'Trebuchet MS', sans-serif", "& .MuiTypography-root": { fontFamily: "inherit" } }}>
-      <Box component="header" sx={{ p: 3, display: "flex", alignItems: "center", justifyContent: "space-between" }}><Box component="img" src="/obi-logo.svg" alt="OBI" sx={{ width: 96 }} /><Box sx={{ fontSize: 12 }}>DES PREMIÈRES ÉTUDES À LA RÉCEPTION</Box></Box>
+      <Box component="header" sx={{ p: 3, display: "flex", alignItems: "center", justifyContent: "space-between" }}><Box component="img" src={sitePath("/obi-logo.svg")} alt="OBI" sx={{ width: 96 }} /><Box sx={{ fontSize: 12 }}>DES PREMIÈRES ÉTUDES À LA RÉCEPTION</Box></Box>
       <Box component="main" sx={{ maxWidth: 1100, mx: "auto", px: { xs: 3, md: 6 } }}>
         <Box sx={{ py: 7 }}><Box sx={{ color: "#a65335", fontSize: 13, mb: 4 }}>LA MÉTHODE OBI</Box><Typography component="h1" sx={{ fontSize: { xs: 44, md: 74 }, fontWeight: 700, lineHeight: 1.08 }}>Un projet n’est pas<br />une ligne droite.<br />Nous gardons le fil.</Typography><Typography sx={{ fontSize: 19, mt: 4, maxWidth: 620 }}>Chaleur, froid et géothermie : quatre étapes pour avancer avec une équipe qui connaît votre projet.</Typography></Box>
         <Box component="section" sx={{ mb: 7 }}>{steps.map(([title, mission, text], i) => <Box key={title} sx={{ display: "grid", gridTemplateColumns: { xs: "50px 1fr", md: "110px 1fr" }, gap: { xs: 2, md: 5 } }}>

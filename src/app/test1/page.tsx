@@ -2,6 +2,7 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import type { Metadata } from "next";
 import ExplorationNavigation from "@/components/suggestions/exploration-navigation";
+import { sitePath } from "@/lib/site-path";
 
 export const metadata: Metadata = { title: "Grille suisse | OBI", robots: { index: false } };
 
@@ -16,7 +17,7 @@ export default function Test1() {
     <ExplorationNavigation current="test1" />
     <Box sx={{ bgcolor: "#f6f5f0", color: "#202020", fontFamily: "Arial, sans-serif", "& .MuiTypography-root": { fontFamily: "inherit" } }}>
       <Box component="header" sx={{ mx: { xs: 3, md: 8 }, py: 3, borderBottom: "2px solid #202020", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <Box component="img" src="/obi-logo.svg" alt="OBI" sx={{ width: 100 }} />
+        <Box component="img" src={sitePath("/obi-logo.svg")} alt="OBI" sx={{ width: 100 }} />
         <Box component="a" href="#contact" sx={{ fontSize: 13 }}>PARIS · PARLONS DE VOTRE PROJET ↗</Box>
       </Box>
       <Box component="main" sx={{ px: { xs: 3, md: 8 } }}>

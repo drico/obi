@@ -2,6 +2,7 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import type { Metadata } from "next";
 import ExplorationNavigation from "@/components/suggestions/exploration-navigation";
+import { sitePath } from "@/lib/site-path";
 
 export const metadata: Metadata = { title: "Édition prestige | OBI", robots: { index: false } };
 
@@ -9,7 +10,7 @@ export default function Test9() {
   return <>
     <ExplorationNavigation current="test9" />
     <Box sx={{ bgcolor: "#fbf7f0", color: "#482938", fontFamily: "Georgia, serif", "& .MuiTypography-root": { fontFamily: "inherit" } }}>
-      <Box component="header" sx={{ px: { xs: 3, md: 8 }, py: 3, display: "flex", alignItems: "center", justifyContent: "space-between" }}><Box component="img" src="/obi-logo.svg" alt="OBI" sx={{ width: 100 }} /><Box component="a" href="#contact" sx={{ fontSize: 13, letterSpacing: ".15em" }}>CONTACT</Box></Box>
+      <Box component="header" sx={{ px: { xs: 3, md: 8 }, py: 3, display: "flex", alignItems: "center", justifyContent: "space-between" }}><Box component="img" src={sitePath("/obi-logo.svg")} alt="OBI" sx={{ width: 100 }} /><Box component="a" href="#contact" sx={{ fontSize: 13, letterSpacing: ".15em" }}>CONTACT</Box></Box>
       <Box component="main">
         <Box sx={{ bgcolor: "#482938", color: "#fbf7f0", px: { xs: 3, md: 8 }, pt: 9, pb: 14, textAlign: "center" }}><Box sx={{ fontSize: 12, letterSpacing: ".2em", mb: 5 }}>OUVRAGE BLEU INGÉNIERIE</Box><Typography component="h1" sx={{ fontSize: { xs: 48, md: 96 }, lineHeight: 1.08, fontWeight: 400 }}>L’art de relier<br /><Box component="em" sx={{ color: "#e7ba9c" }}>les énergies.</Box></Typography><Typography sx={{ fontSize: 19, maxWidth: 530, mx: "auto", mt: 5 }}>Une ingénierie de proximité, au service des projets de chaleur, de froid et de géothermie.</Typography></Box>
         <Box sx={{ mx: { xs: 3, md: 12 }, mt: -7, position: "relative", bgcolor: "#eadfce", p: { xs: 4, md: 6 }, display: "grid", gridTemplateColumns: { xs: "1fr", md: "repeat(3, 1fr)" }, gap: 4 }}>{[["Rigueur", "Comprendre les contraintes et relier les choix techniques aux enjeux concrets du projet."], ["Continuité", "Conserver la connaissance du projet, des premières études jusqu’à la réalisation des ouvrages."], ["Responsabilité", "Porter une attention à l’environnement et à la sécurité dans notre accompagnement."]].map(([title, text], i) => <Box key={title}><Box sx={{ fontSize: 12 }}>0{i + 1}</Box><Typography component="h2" sx={{ fontSize: 30, mt: 3 }}>{title}</Typography><Typography sx={{ mt: 3, lineHeight: 1.8 }}>{text}</Typography></Box>)}</Box>

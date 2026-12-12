@@ -2,6 +2,7 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import type { Metadata } from "next";
 import ExplorationNavigation from "@/components/suggestions/exploration-navigation";
+import { sitePath } from "@/lib/site-path";
 
 export const metadata: Metadata = { title: "Système connecté | OBI", robots: { index: false } };
 
@@ -9,7 +10,7 @@ export default function Test19() {
   return <>
     <ExplorationNavigation current="test19" />
     <Box sx={{ bgcolor: "#eff8f7", color: "#164c50", fontFamily: "Arial, sans-serif", "& .MuiTypography-root": { fontFamily: "inherit" } }}>
-      <Box component="header" sx={{ p: 3, display: "flex", alignItems: "center", justifyContent: "space-between" }}><Box component="img" src="/obi-logo.svg" alt="OBI" sx={{ width: 96 }} /><Box component="a" href="mailto:contact@bleu-ing.com">Connecter votre projet ↗</Box></Box>
+      <Box component="header" sx={{ p: 3, display: "flex", alignItems: "center", justifyContent: "space-between" }}><Box component="img" src={sitePath("/obi-logo.svg")} alt="OBI" sx={{ width: 96 }} /><Box component="a" href="mailto:contact@bleu-ing.com">Connecter votre projet ↗</Box></Box>
       <Box component="main">
         <Box sx={{ px: { xs: 3, md: 8 }, pt: 6, pb: 8, display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, gap: 6, alignItems: "center" }}>
           <Box><Box sx={{ fontSize: 12, mb: 4, color: "#326f74" }}>UNE INGÉNIERIE DE SYSTÈME</Box><Typography component="h1" sx={{ fontSize: { xs: 44, md: 72 }, lineHeight: 1.05, fontWeight: 700 }}>Tout est lié.<br />Nous pensons<br />l’ensemble.</Typography><Typography sx={{ mt: 4, fontSize: 19 }}>Des sources d’énergie aux usages, OBI conçoit des réseaux cohérents et accompagne leur réalisation.</Typography></Box>

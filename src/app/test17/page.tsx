@@ -2,6 +2,7 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import type { Metadata } from "next";
 import ExplorationNavigation from "@/components/suggestions/exploration-navigation";
+import { sitePath } from "@/lib/site-path";
 
 export const metadata: Metadata = { title: "Duo énergétique | OBI", robots: { index: false } };
 
@@ -9,7 +10,7 @@ export default function Test17() {
   return <>
     <ExplorationNavigation current="test17" />
     <Box sx={{ bgcolor: "#fff", color: "#1f3545", fontFamily: "Arial, sans-serif", "& .MuiTypography-root": { fontFamily: "inherit" } }}>
-      <Box component="header" sx={{ p: 3, display: "flex", justifyContent: "space-between", alignItems: "center" }}><Box component="img" src="/obi-logo.svg" alt="OBI" sx={{ width: 96 }} /><Box component="a" href="mailto:contact@bleu-ing.com">Un projet en tête ? ↗</Box></Box>
+      <Box component="header" sx={{ p: 3, display: "flex", justifyContent: "space-between", alignItems: "center" }}><Box component="img" src={sitePath("/obi-logo.svg")} alt="OBI" sx={{ width: 96 }} /><Box component="a" href="mailto:contact@bleu-ing.com">Un projet en tête ? ↗</Box></Box>
       <Box component="main">
         <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" } }}>
           <Box sx={{ bgcolor: "#efb08a", p: { xs: 4, md: 7 }, minHeight: 450, display: "flex", flexDirection: "column", justifyContent: "space-between" }}><Box sx={{ fontSize: 12 }}>01 / LA CHALEUR</Box><Typography component="h1" sx={{ fontSize: { xs: 48, md: 64, lg: 80 }, lineHeight: 1, fontWeight: 700, letterSpacing: "-.05em" }}>Chauffer.<br />Relier.<br />Avancer.</Typography><Typography sx={{ mt: 4, maxWidth: 430, lineHeight: 1.8 }}>Des réseaux de chaleur conçus au plus près des territoires et de leurs usages. De la centrale aux sous-stations, nous définissons les tracés et les ouvrages en tenant compte des contraintes du milieu urbain.</Typography></Box>

@@ -2,6 +2,7 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import type { Metadata } from "next";
 import ExplorationNavigation from "@/components/suggestions/exploration-navigation";
+import { sitePath } from "@/lib/site-path";
 
 export const metadata: Metadata = { title: "Interface métier | OBI", robots: { index: false } };
 
@@ -9,7 +10,7 @@ export default function Test10() {
   return <>
     <ExplorationNavigation current="test10" />
     <Box sx={{ bgcolor: "#f0f3f8", color: "#20324a", fontFamily: "Arial, sans-serif", "& .MuiTypography-root": { fontFamily: "inherit" } }}>
-      <Box component="header" sx={{ bgcolor: "#fff", px: 3, py: 2, display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid #d6dfeb" }}><Box component="img" src="/obi-logo.svg" alt="OBI" sx={{ width: 80 }} /><Box sx={{ fontSize: 12 }}>BUREAU D’ÉTUDES / VUE D’ENSEMBLE</Box><Box component="a" href="mailto:contact@bleu-ing.com" sx={{ bgcolor: "#215ba8", color: "#fff", px: 2, py: 1.5, borderRadius: 1, textDecoration: "none" }}>Nouveau projet ↗</Box></Box>
+      <Box component="header" sx={{ bgcolor: "#fff", px: 3, py: 2, display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid #d6dfeb" }}><Box component="img" src={sitePath("/obi-logo.svg")} alt="OBI" sx={{ width: 80 }} /><Box sx={{ fontSize: 12 }}>BUREAU D’ÉTUDES / VUE D’ENSEMBLE</Box><Box component="a" href="mailto:contact@bleu-ing.com" sx={{ bgcolor: "#215ba8", color: "#fff", px: 2, py: 1.5, borderRadius: 1, textDecoration: "none" }}>Nouveau projet ↗</Box></Box>
       <Box component="main" sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "200px minmax(0, 1fr)" }, minHeight: 900 }}>
         <Box sx={{ bgcolor: "#20324a", color: "#fff", p: 3 }}><Box sx={{ fontSize: 11, color: "#aabbd2", mb: 3 }}>DOMAINES D’INTERVENTION</Box>{[["Chaleur", "Des réseaux urbains, de la centrale aux sous-stations, adaptés aux usages et aux contraintes du terrain."], ["Froid", "Des tracés et des ouvrages dimensionnés pour les besoins de rafraîchissement, avec un accompagnement de la conception à la réalisation."], ["Géothermie", "Des réseaux reliant la source d’énergie aux usages, avec une vision cohérente des interfaces et des ouvrages du territoire."]].map(([title, text]) => <Box key={title} sx={{ py: 3, borderBottom: "1px solid #ffffff20" }}><Typography component="h2" sx={{ fontSize: 20 }}>◦ {title}</Typography><Typography sx={{ fontSize: 13, mt: 2, lineHeight: 1.8, color: "#c4d0e1" }}>{text}</Typography></Box>)}<Box sx={{ mt: 6, fontSize: 12, color: "#aabbd2" }}>Paris<br />Créé en 2021<br />Ouvrage Bleu Ingénierie</Box></Box>
         <Box sx={{ p: { xs: 3, md: 5 }, minWidth: 0 }}><Box sx={{ fontSize: 12, mb: 2, color: "#62738a" }}>OBI / EXPERTISE</Box><Typography component="h1" sx={{ fontSize: { xs: 34, md: 48 }, fontWeight: 700 }}>Votre projet, de bout en bout.</Typography><Typography sx={{ mt: 2, color: "#62738a" }}>Un accompagnement structuré pour les réseaux énergétiques.</Typography>

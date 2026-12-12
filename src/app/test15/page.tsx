@@ -2,6 +2,7 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import type { Metadata } from "next";
 import ExplorationNavigation from "@/components/suggestions/exploration-navigation";
+import { sitePath } from "@/lib/site-path";
 
 export const metadata: Metadata = { title: "Essentiel | OBI", robots: { index: false } };
 
@@ -9,7 +10,7 @@ export default function Test15() {
   return <>
     <ExplorationNavigation current="test15" />
     <Box sx={{ bgcolor: "#faf9f5", color: "#333f3e", fontFamily: "'Trebuchet MS', sans-serif", "& .MuiTypography-root": { fontFamily: "inherit" }, px: { xs: 3, md: 10 } }}>
-      <Box component="header" sx={{ py: 4, display: "flex", justifyContent: "space-between", alignItems: "center" }}><Box component="img" src="/obi-logo.svg" alt="OBI" sx={{ width: 90 }} /><Box sx={{ fontSize: 12 }}>Ouvrage Bleu Ingénierie · Paris</Box></Box>
+      <Box component="header" sx={{ py: 4, display: "flex", justifyContent: "space-between", alignItems: "center" }}><Box component="img" src={sitePath("/obi-logo.svg")} alt="OBI" sx={{ width: 90 }} /><Box sx={{ fontSize: 12 }}>Ouvrage Bleu Ingénierie · Paris</Box></Box>
       <Box component="main" sx={{ maxWidth: 1000, mx: "auto" }}>
         <Box sx={{ pt: { xs: 10, md: 16 }, pb: { xs: 10, md: 16 } }}><Typography component="h1" sx={{ fontSize: { xs: 44, md: 78 }, fontWeight: 400, lineHeight: 1.15, letterSpacing: "-.04em" }}>Faire circuler l’énergie.<br /><Box component="span" sx={{ color: "#6f8880" }}>Simplement. Durablement.</Box></Typography><Typography sx={{ mt: 6, maxWidth: 460, fontSize: 18, lineHeight: 1.9 }}>Nous concevons des réseaux de chaleur, de froid et de géothermie. Nous accompagnons leur réalisation. Nous restons à vos côtés.</Typography></Box>
         <Box component="section" sx={{ borderTop: "1px solid #d2d8d1", py: 7, display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 2fr" }, gap: 5 }}><Box sx={{ fontSize: 12 }}>01 / NOS MISSIONS</Box><Box>{[["Études de faisabilité", "Comprendre les usages et les contraintes du territoire, définir les tracés, dimensionner le réseau et estimer les travaux. Éclairer les décisions avant de passer à la conception."], ["Maîtrise d’œuvre", "Concevoir les ouvrages, préparer les consultations et suivre les travaux jusqu’à leur réception. Garder le lien entre les plans et les réalités du terrain."], ["Assistance à maîtrise d’ouvrage", "Accompagner les choix techniques, contractuels et organisationnels, pour donner au maître d’ouvrage une lecture claire des enjeux et faciliter les échanges entre les acteurs."], ["Études d’exécution", "Réaliser les études ciblées pour les entreprises chargées des travaux de réseaux de chaleur et de froid. Préparer la réalisation en tenant compte des contraintes du chantier."]].map(([title, text]) => <Box key={title} sx={{ mb: 5 }}><Typography component="h2" sx={{ fontSize: 27, fontWeight: 400 }}>{title}</Typography><Typography sx={{ mt: 3, lineHeight: 1.8 }}>{text}</Typography></Box>)}</Box></Box>

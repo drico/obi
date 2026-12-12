@@ -2,6 +2,7 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import type { Metadata } from "next";
 import ExplorationNavigation from "@/components/suggestions/exploration-navigation";
+import { sitePath } from "@/lib/site-path";
 
 export const metadata: Metadata = { title: "Géométrie créative | OBI", robots: { index: false } };
 
@@ -9,7 +10,7 @@ export default function Test16() {
   return <>
     <ExplorationNavigation current="test16" />
     <Box sx={{ bgcolor: "#fff5ed", color: "#4e3372", fontFamily: "'Trebuchet MS', sans-serif", "& .MuiTypography-root": { fontFamily: "inherit" } }}>
-      <Box component="header" sx={{ p: 3, display: "flex", justifyContent: "space-between", alignItems: "center" }}><Box component="img" src="/obi-logo.svg" alt="OBI" sx={{ width: 100 }} /><Box component="a" href="#contact" sx={{ p: 2, bgcolor: "#4e3372", color: "#fff", borderRadius: 20, textDecoration: "none" }}>Créons des liens ↗</Box></Box>
+      <Box component="header" sx={{ p: 3, display: "flex", justifyContent: "space-between", alignItems: "center" }}><Box component="img" src={sitePath("/obi-logo.svg")} alt="OBI" sx={{ width: 100 }} /><Box component="a" href="#contact" sx={{ p: 2, bgcolor: "#4e3372", color: "#fff", borderRadius: 20, textDecoration: "none" }}>Créons des liens ↗</Box></Box>
       <Box component="main">
         <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, alignItems: "center", gap: 5, p: { xs: 3, md: 7 } }}>
           <Box><Box sx={{ fontSize: 12, mb: 4 }}>LE TERRITOIRE EST NOTRE POINT DE DÉPART</Box><Typography component="h1" sx={{ fontSize: { xs: 48, md: 76 }, lineHeight: 1, fontWeight: 700, letterSpacing: "-.04em" }}>Connecter<br />les idées.<br /><Box component="span" sx={{ color: "#9a4b35" }}>Relier les lieux.</Box></Typography><Typography sx={{ fontSize: 18, mt: 5, maxWidth: 450 }}>L’ingénierie des réseaux de chaleur, de froid et de géothermie, avec une approche de proximité.</Typography></Box>

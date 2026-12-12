@@ -2,6 +2,7 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
+import { sitePath } from "@/lib/site-path";
 import { heroSx } from "./hero-section.styles";
 import { containerSx, lightButtonSx } from "./layout.styles";
 import { sectionSx } from "./section.styles";
@@ -13,7 +14,7 @@ export default function HeroSection({ content }: { content: HomeContent["hero"] 
     <Box component="section" sx={heroSx.root}>
       <Box
         component="img"
-        src="/network-illustration.svg"
+        src={sitePath("/network-illustration.svg")}
         sx={heroSx.art}
         alt=""
         aria-hidden="true"

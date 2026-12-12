@@ -4,6 +4,7 @@ import Typography from "@mui/material/Typography";
 import type { Metadata } from "next";
 import { gallerySx } from "@/components/suggestions/suggestion-gallery.styles";
 import { suggestions } from "@/data/suggestions";
+import { sitePath } from "@/lib/site-path";
 
 export const metadata: Metadata = {
   title: "10 chartes graphiques | OBI",
@@ -21,7 +22,7 @@ export default function SuggestionsPage() {
         </Typography>
         <Box sx={gallerySx.grid}>
           {suggestions.map((suggestion, index) => (
-            <Box component="a" href={`/${suggestion.slug}`} key={suggestion.slug} sx={gallerySx.card}>
+            <Box component="a" href={sitePath(`/${suggestion.slug}/`)} key={suggestion.slug} sx={gallerySx.card}>
               <Box sx={[
                 gallerySx.preview,
                 { background: suggestion.colors.hero, color: suggestion.colors.heroText },
@@ -46,8 +47,8 @@ export default function SuggestionsPage() {
           ))}
         </Box>
         <Box sx={{ display: "flex", flexWrap: "wrap", gap: 3, mt: 4 }}>
-          <Box component="a" href="/test1">Explorer les 20 compositions indépendantes</Box>
-          <Box component="a" href="/">Voir le site actuel</Box>
+          <Box component="a" href={sitePath("/test1/")}>Explorer les 20 compositions indépendantes</Box>
+          <Box component="a" href={sitePath("/")}>Voir le site actuel</Box>
         </Box>
       </Container>
     </Box>

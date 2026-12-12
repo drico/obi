@@ -53,6 +53,38 @@ page ouvre sa source dans **VS Code** (`code-inspector-plugin`).
 L’inspecteur utilise Turbopack et n’est ni chargé ni activé en production.
 Redémarrer `yarn dev` après une modification de sa configuration.
 
+## Déploiement temporaire sur GitHub Pages
+
+Le dépôt `drico/obi` est publié sous
+[https://drico.github.io/obi/](https://drico.github.io/obi/), indépendamment du
+site principal `drico.github.io`.
+
+1. Dans le dépôt GitHub, ouvrir **Settings > Pages** et sélectionner
+   **GitHub Actions** comme source.
+2. Commiter et pousser les modifications sur `main`. Le workflow
+   `.github/workflows/deploy-pages.yml` installe les dépendances, lance le lint,
+   construit l’export et le publie.
+3. Suivre le workflow dans l’onglet **Actions**. Il peut également être relancé
+   avec **Run workflow**.
+
+```bash
+yarn build:pages
+```
+
+Cette commande génère `out/` avec le préfixe `/obi` et des répertoires contenant
+un `index.html` pour chaque route. Le sélecteur reste fonctionnel sans serveur
+Next.js. Les assets et les liens HTML internes utilisent `src/lib/site-path.ts`
+pour respecter le préfixe ; les appels au routeur Next.js restent sans préfixe,
+car celui-ci l’ajoute automatiquement.
+
+Sans `NEXT_PUBLIC_BASE_PATH`, `yarn dev`, `yarn build` et `yarn start`
+conservent le fonctionnement habituel à la racine. L’inspecteur est absent de
+l’export. Ne pas utiliser `yarn start` pour servir `out/` : cet export nécessite
+uniquement un serveur de fichiers statiques monté sous `/obi/`.
+
+Le site Pages est public, même si le dépôt est privé avec un forfait compatible.
+`noindex` ne constitue pas un contrôle d’accès.
+
 ## Contenu à valider avant publication
 
 - Confirmer l'adresse e-mail de contact et les coordonnées à afficher avec Olivier.
